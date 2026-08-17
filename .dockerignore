@@ -1,0 +1,7 @@
+.git
+*.md
+Makefile
+*_test.go
+.gitignore
+data/
+*.json
