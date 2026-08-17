@@ -532,8 +532,8 @@ func (s *Service) SyncOffline() ([]*domain.Incident, error) {
 		return nil, nil
 	}
 
-	sort.Slice(queue, func(i, j int) bool {
-		return queue[i].ReportedAt.After(queue[j].ReportedAt)
+	sort.SliceStable(queue, func(i, j int) bool {
+		return queue[i].ReportedAt.Before(queue[j].ReportedAt)
 	})
 
 	var synced []*domain.Incident
